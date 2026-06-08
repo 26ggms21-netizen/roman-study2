@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>로마 제국의 건설 — 인터랙티브 학습</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c26;
+    --border: #2a2a3a;
+    --gold: #c9a84c;
+    --gold2: #e8c87a;
+    --red: #c0392b;
+    --red2: #e74c3c;
+    --purple: #6c4fa3;
+    --purple2: #9b72d0;
+    --green: #27ae60;
+    --text: #e8e0d0;
+    --text2: #a09880;
+    --radius: 12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Noto Serif KR',Georgia,serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.7}
+  /* NAV */
+  nav{background:#0d0d14;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:4px;padding:0 16px;height:52px;overflow-x:auto}
+  nav .brand{color:var(--gold);font-size:.9rem;font-weight:700;white-space:nowrap;margin-right:12px;display:flex;align-items:center;gap:6px}
+  .tab-btn{background:none;border:none;color:var(--text2);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:.82rem;white-space:nowrap;transition:all .2s;font-family:inherit}
+  .tab-btn:hover{color:var(--text);background:var(--surface2)}
+  .tab-btn.active{color:var(--gold);background:rgba(201,168,76,.12);border-bottom:2px solid var(--gold)}
+  /* SECTIONS */
+  section{display:none;padding:32px 20px;max-width:900px;margin:0 auto}
+  section.active{display:block}
+  /* CARDS */
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:20px}
+  .card-title{font-size:1.1rem;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  /* HERO */
+  .hero{text-align:center;padding:60px 20px 40px}
+  .hero h1{font-size:2rem;color:var(--gold2);margin-bottom:8px}
+  .hero p{color:var(--text2);font-size:.9rem}
+  /* INFOGRAPHIC TABS */
+  .info-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .info-tab{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 16px;cursor:pointer;font-size:.82rem;color:var(--text2);transition:all .2s;font-family:inherit}
+  .info-tab:hover{color:var(--text);border-color:var(--gold)}
+  .info-tab.active{background:rgba(201,168,76,.15);color:var(--gold);border-color:var(--gold)}
+  .info-panel{display:none}.info-panel.active{display:block}
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;font-size:.85rem;margin:12px 0}
+  th{background:rgba(201,168,76,.15);color:var(--gold);padding:10px;text-align:left;border:1px solid var(--border)}
+  td{padding:9px 10px;border:1px solid var(--border);color:var(--text2)}
+  tr:hover td{background:var(--surface2)}
+  /* TIMELINE */
+  .timeline{display:flex;flex-direction:column;gap:0}
+  .tl-item{display:flex;gap:16px;padding:16px 0;border-left:2px solid var(--border);margin-left:16px;padding-left:20px;position:relative}
+  .tl-item::before{content:'';width:12px;height:12px;background:var(--gold);border-radius:50%;position:absolute;left:-7px;top:20px}
+  .tl-date{color:var(--gold);font-size:.8rem;min-width:90px;font-weight:700}
+  .tl-content{flex:1}
+  .tl-content strong{color:var(--text);display:block;margin-bottom:4px}
+  .tl-content p{color:var(--text2);font-size:.85rem}
+  /* LAW STEPS */
+  .law-steps{display:flex;flex-direction:column;gap:8px}
+  .law-step{display:flex;align-items:flex-start;gap:16px;background:var(--surface2);border-radius:10px;padding:14px 18px;border:1px solid var(--border);transition:border-color .2s}
+  .law-step:hover{border-color:var(--gold)}
+  .law-step .step-num{font-size:1.4rem;min-width:36px}
+  .law-step .step-body strong{color:var(--gold2);display:block;margin-bottom:2px}
+  .law-step .step-body p{color:var(--text2);font-size:.85rem}
+  .law-arrow{text-align:center;color:var(--text2);font-size:.9rem;padding:2px 0}
+  /* CHRISTIAN SPREAD */
+  .spread-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .spread-item{background:var(--surface2);border-left:3px solid var(--purple2);border-radius:0 8px 8px 0;padding:12px 16px}
+  .spread-item strong{color:var(--purple2);display:block;margin-bottom:3px}
+  .spread-item p{color:var(--text2);font-size:.85rem}
+  /* ESCAPE */
+  .escape-start{text-align:center;padding:40px 20px}
+  .escape-start h2{font-size:1.6rem;color:var(--gold2);margin-bottom:8px}
+  .input-group{margin:20px auto;max-width:380px}
+  .input-group label{color:var(--text2);font-size:.85rem;display:block;margin-bottom:6px}
+  .input-group input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;color:var(--text);font-size:1rem;font-family:inherit;outline:none;transition:border-color .2s}
+  .input-group input:focus{border-color:var(--gold)}
+  .btn{display:inline-block;padding:12px 28px;border-radius:8px;border:none;cursor:pointer;font-size:1rem;font-family:inherit;font-weight:700;transition:all .2s}
+  .btn-gold{background:var(--gold);color:#0a0a0f}
+  .btn-gold:hover{background:var(--gold2)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:var(--red2)}
+  .btn-outline{background:transparent;border:1px solid var(--border);color:var(--text2)}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+  /* QUIZ */
+  .quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:8px}
+  .quiz-progress{display:flex;gap:6px}
+  .q-dot{width:28px;height:28px;border-radius:50%;background:var(--surface2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--text2)}
+  .q-dot.done{background:var(--green);border-color:var(--green);color:#fff}
+  .q-dot.current{border-color:var(--gold);color:var(--gold)}
+  .timer-badge{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:.85rem;color:var(--gold)}
+  .score-badge{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px 14px;font-size:.85rem;color:var(--text2)}
+  .room-card{display:none}.room-card.active{display:block}
+  .room-title{font-size:1.2rem;color:var(--gold2);margin-bottom:4px;font-weight:700}
+  .room-subtitle{color:var(--text2);font-size:.85rem;margin-bottom:20px}
+  .question-block{background:var(--surface2);border-radius:10px;padding:20px;margin-bottom:12px;border:1px solid var(--border)}
+  .question-block p{margin-bottom:12px;color:var(--text);font-size:.95rem}
+  .options{display:flex;flex-direction:column;gap:8px}
+  .option-btn{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;cursor:pointer;color:var(--text2);text-align:left;transition:all .2s;font-family:inherit;font-size:.9rem}
+  .option-btn:hover:not(:disabled){border-color:var(--gold);color:var(--text)}
+  .option-btn.correct{background:rgba(39,174,96,.2);border-color:var(--green);color:var(--green)}
+  .option-btn.wrong{background:rgba(192,57,43,.2);border-color:var(--red);color:var(--red)}
+  .option-btn:disabled{cursor:default}
+  .feedback{font-size:.82rem;margin-top:8px;padding:8px 12px;border-radius:6px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:rgba(39,174,96,.1);color:var(--green);border-left:3px solid var(--green)}
+  .feedback.bad{background:rgba(192,57,43,.1);color:var(--red2);border-left:3px solid var(--red2)}
+  .next-btn{margin-top:16px}
+  /* SUCCESS */
+  .success-card{text-align:center;padding:40px 20px;display:none}
+  .success-card.show{display:block}
+  .trophy{font-size:4rem;margin-bottom:12px}
+  .final-score{font-size:2.5rem;color:var(--gold2);font-weight:700}
+  /* WRITING */
+  .writing-section{display:none}.writing-section.active{display:block}
+  .writing-tabs{display:flex;gap:8px;margin-bottom:20px}
+  .writing-tab{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 18px;cursor:pointer;font-size:.85rem;color:var(--text2);transition:all .2s;font-family:inherit}
+  .writing-tab:hover{color:var(--text);border-color:var(--gold)}
+  .writing-tab.active{background:rgba(201,168,76,.15);color:var(--gold);border-color:var(--gold)}
+  .timer-row{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+  .timer-display{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px 16px;font-size:1rem;color:var(--gold);font-variant-numeric:tabular-nums}
+  textarea{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px;color:var(--text);font-size:.9rem;font-family:'Noto Serif KR',serif;resize:vertical;min-height:160px;outline:none;transition:border-color .2s;line-height:1.8}
+  textarea:focus{border-color:var(--gold)}
+  .char-count{font-size:.8rem;color:var(--text2);margin-top:4px}
+  .char-count.ok{color:var(--green)}
+  /* GROUP */
+  .group-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+  .cause-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  @media(max-width:600px){.cause-grid{grid-template-columns:1fr}}
+  .cause-card{background:var(--surface2);border-radius:8px;padding:12px 16px;border:1px solid var(--border)}
+  .cause-card h4{color:var(--gold);font-size:.85rem;margin-bottom:6px}
+  .cause-card textarea{min-height:80px;font-size:.82rem}
+  /* DASHBOARD */
+  .stats-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+  .stat-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;flex:1;min-width:120px;text-align:center}
+  .stat-num{font-size:2rem;color:var(--gold2);font-weight:700}
+  .stat-label{font-size:.8rem;color:var(--text2);margin-top:4px}
+  .submissions-list{background:var(--surface2);border-radius:8px;padding:16px;min-height:80px}
+  .sub-item{border-bottom:1px solid var(--border);padding:10px 0;font-size:.85rem}
+  .sub-item:last-child{border-bottom:none}
+  .sub-name{color:var(--gold);font-weight:700}
+  .sub-meta{color:var(--text2);font-size:.8rem}
+  .sub-text{color:var(--text);margin-top:4px}
+  /* misc */
+  .section-badge{display:inline-block;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);color:var(--gold);border-radius:6px;padding:3px 10px;font-size:.75rem;margin-bottom:8px}
+  .quote-block{background:var(--surface2);border-left:4px solid var(--gold);padding:16px 20px;border-radius:0 8px 8px 0;margin:16px 0;font-style:italic;color:var(--text2)}
+  .highlight-box{background:rgba(108,79,163,.1);border:1px solid rgba(108,79,163,.3);border-radius:8px;padding:14px 18px;margin:12px 0}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:600px){.row2{grid-template-columns:1fr}}
+  .mini-card{background:var(--surface2);border-radius:8px;padding:14px;border:1px solid var(--border)}
+  .mini-card h4{color:var(--gold);font-size:.85rem;margin-bottom:6px}
+  .mini-card p{color:var(--text2);font-size:.82rem}
+  h2{color:var(--gold2);font-size:1.3rem;margin-bottom:16px}
+  h3{color:var(--text);font-size:1rem;margin-bottom:8px}
+  p{color:var(--text2);font-size:.9rem;line-height:1.8}
+  ul{padding-left:20px;color:var(--text2);font-size:.88rem}
+  li{margin-bottom:4px}
+  .badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .badge{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-size:.78rem;color:var(--text2)}
+  strong{color:var(--text)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">🏛️ 로마 제국의 건설</div>
+  <button class="tab-btn active" onclick="showTab('overview')">📚 수업 개요</button>
+  <button class="tab-btn" onclick="showTab('infographic')">📊 인포그래픽</button>
+  <button class="tab-btn" onclick="showTab('escape')">🔐 방탈출</button>
+  <button class="tab-btn" onclick="showTab('activity')">✍️ 학생 활동</button>
+  <button class="tab-btn" onclick="showTab('dashboard')">📋 현황판</button>
+</nav>
+
+<!-- ===================== 수업 개요 ===================== -->
+<section id="overview" class="active">
+  <div class="hero">
+    <div style="font-size:3rem;margin-bottom:12px">🏛️</div>
+    <h1>로마 제국의 건설</h1>
+    <p>II-02. 고대 서아시아와 지중해 세계의 형성 · 중학 역사① 16~17차시</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎯 핵심 아이디어</div>
+    <p>공화정에서 제정으로의 전환, 로마의 실용적 문화와 크리스트교의 확산은 오늘날 서양 문명의 토대를 형성하였다.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📚 성취기준 9목02-02</div>
+    <p style="margin-bottom:10px">서아시아·지중해의 정치체제 비교, 종교·문화 탐구 (학습 요소: 로마·크리스트교)</p>
+    <ul>
+      <li><strong>지식·이해</strong> — 공화정→제정, 로마 문화·법</li>
+      <li><strong>과정·기능</strong> — 사료 해석, 주장·근거 구성</li>
+      <li><strong>가치·태도</strong> — 불평등 성찰, 관점 존중</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗺️ 수업 흐름</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <div style="text-align:center"><div class="badge">START</div><p style="font-size:.78rem;margin-top:4px">수업 개요</p></div>
+      <span style="color:var(--gold)">→</span>
+      <div style="text-align:center"><div class="badge">STEP 1</div><p style="font-size:.78rem;margin-top:4px">📊 인포그래픽</p></div>
+      <span style="color:var(--gold)">→</span>
+      <div style="text-align:center"><div class="badge">STEP 2</div><p style="font-size:.78rem;margin-top:4px">🔐 방탈출</p></div>
+      <span style="color:var(--gold)">→</span>
+      <div style="text-align:center"><div class="badge">STEP 3</div><p style="font-size:.78rem;margin-top:4px">✍️ 학생 활동</p></div>
+      <span style="color:var(--gold)">→</span>
+      <div style="text-align:center"><div class="badge">TEACHER</div><p style="font-size:.78rem;margin-top:4px">📋 현황판</p></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:8px">
+    <button class="btn btn-gold" onclick="showTab('infographic')">학습 시작하기 — 인포그래픽부터 →</button>
+  </div>
+</section>
+
+<!-- ===================== 인포그래픽 ===================== -->
+<section id="infographic">
+  <h2>📊 로마 1200년의 역사</h2>
+  <div class="info-tabs">
+    <button class="info-tab active" onclick="showInfo('republic')">① 공화정 성립·위기</button>
+    <button class="info-tab" onclick="showInfo('empire')">② 제국 발전·쇠퇴</button>
+    <button class="info-tab" onclick="showInfo('culture')">③ 로마의 실용 문화</button>
+    <button class="info-tab" onclick="showInfo('christian')">④ 크리스트교 성립</button>
+  </div>
+
+  <!-- ① 공화정 -->
+  <div class="info-panel active" id="panel-republic">
+    <div class="card">
+      <h3>왕정 → 공화정 → 제정 흐름</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">기원전 8세기</div><div class="tl-content"><strong>🏙️ 왕정 시작</strong><p>작은 도시 국가</p></div></div>
+        <div class="tl-item"><div class="tl-date">기원전 6세기 말</div><div class="tl-content"><strong>⚖️ 공화정 수립</strong><p>원로원·집정관·호민관</p></div></div>
+        <div class="tl-item"><div class="tl-date">기원전 3세기~</div><div class="tl-content"><strong>⚔️ 포에니 전쟁</strong><p>지중해 지배, 자영농 몰락</p></div></div>
+        <div class="tl-item"><div class="tl-date">기원전 2~1세기</div><div class="tl-content"><strong>🌾 개혁 실패</strong><p>그라쿠스 형제·카이사르 암살</p></div></div>
+        <div class="tl-item"><div class="tl-date">기원전 27년</div><div class="tl-content"><strong>👑 제정 시작</strong><p>옥타비아누스 '아우구스투스'</p></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>공화정 기관</h3>
+      <table>
+        <tr><th>기관</th><th>구성</th><th>역할</th><th>성격</th></tr>
+        <tr><td>원로원</td><td>귀족</td><td>입법·자문 (최고 의결)</td><td>귀족정적</td></tr>
+        <tr><td>집정관</td><td>귀족→평민도</td><td>정치·군사 총괄 (2명)</td><td>군주정적</td></tr>
+        <tr><td>호민관</td><td>평민</td><td>평민 권리 보호·거부권</td><td>민주정적</td></tr>
+        <tr><td>평민회</td><td>평민</td><td>평민의 의사 결정</td><td>귀족 권력 견제</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">⚠️ 공화정의 위기 원인</div>
+      <p>포에니 전쟁 승리 후 귀족의 대농장(라티폰디움) 확산 → 자영농 몰락 → 그라쿠스 형제 개혁 시도 → 귀족 반대로 실패 → 군인 정치가 등장 → 카이사르 암살</p>
+      <div class="quote-block">
+        "군주정, 귀족정, 민주정이라는 세 가지 정치 형태는 로마 공화정으로 한데 모이게 되었다. … 이러한 상호 견제를 통해 체제가 균형과 안정을 이룰 수 있었다." <br>— 폴리비오스, 『역사』
+      </div>
+    </div>
+  </div>
+
+  <!-- ② 제국 발전·쇠퇴 -->
+  <div class="info-panel" id="panel-empire">
+    <div class="card">
+      <div class="card-title">👑 제정의 성립과 번영</div>
+      <p><strong>옥타비아누스</strong> — 카이사르의 뒤를 이어 혼란을 수습하고 권력을 장악. 원로원으로부터 <strong>'아우구스투스'(존엄한 자)</strong>라는 칭호를 받음. '제1 시민(프린켑스)'을 자처했지만 사실상 황제.</p>
+      <p style="margin-top:8px"><strong>팍스 로마나(Pax Romana)</strong> — 약 200년 동안 로마의 평화. 지중해를 호수처럼 둘러싸고 최고의 번영과 평화를 누림.</p>
+      <div class="quote-block">"로마는 벽돌의 도시를 물려받아 대리석의 도시로 남겼다." — 아우구스투스</div>
+    </div>
+    <div class="card">
+      <div class="card-title">📅 로마의 분열과 멸망 타임라인</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">2세기 말~</div><div class="tl-content"><strong>쇠퇴 시작</strong><p>게르만족의 침입, 군인 황제 시대의 혼란</p></div></div>
+        <div class="tl-item"><div class="tl-date">3세기 말</div><div class="tl-content"><strong>디오클레티아누스 — 사두정치</strong><p>제국을 4분할하여 공동 통치. 크리스트교 박해.</p></div></div>
+        <div class="tl-item"><div class="tl-date">4세기 초</div><div class="tl-content"><strong>콘스탄티누스 — 수도 이전</strong><p>비잔티움으로 이전. 크리스트교 공인(밀라노 칙령, 313년).</p></div></div>
+        <div class="tl-item"><div class="tl-date">395년</div><div class="tl-content"><strong>동서 분열</strong><p>테오도시우스 1세 사후 동·서로 분열. 크리스트교 국교화.</p></div></div>
+        <div class="tl-item"><div class="tl-date">476년</div><div class="tl-content"><strong>서로마 제국 멸망</strong><p>게르만족 용병대장 오도아케르에게 멸망. 동로마(비잔티움)는 1000여 년 지속.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ 실용 문화 -->
+  <div class="info-panel" id="panel-culture">
+    <div class="card">
+      <div class="card-title">⚖️ 로마법 5단계 발전</div>
+      <div class="law-steps">
+        <div class="law-step">
+          <div class="step-num">📜</div>
+          <div class="step-body"><strong>관습법</strong><p>성문화 이전, 입으로 전해지던 규칙</p></div>
+        </div>
+        <div class="law-arrow">↓</div>
+        <div class="law-step">
+          <div class="step-num">📋</div>
+          <div class="step-body"><strong>12표법</strong><p>최초의 성문법 — 모두가 볼 수 있게</p></div>
+        </div>
+        <div class="law-arrow">↓</div>
+        <div class="law-step" style="border-color:var(--gold);background:rgba(201,168,76,.07)">
+          <div class="step-num">⚖️</div>
+          <div class="step-body"><strong>시민법</strong><p>로마 시민에게만 적용</p></div>
+        </div>
+        <div class="law-arrow">↓</div>
+        <div class="law-step">
+          <div class="step-num">🌍</div>
+          <div class="step-body"><strong>만민법</strong><p>제국 내 모든 민족에게 적용</p></div>
+        </div>
+        <div class="law-arrow">↓</div>
+        <div class="law-step">
+          <div class="step-num">📗</div>
+          <div class="step-body"><strong>유스티니아누스 법전</strong><p>동로마에서 집대성 → 유럽 법의 토대</p></div>
+        </div>
+      </div>
+      <p style="margin-top:12px;font-size:.82rem;color:var(--text2)">↑ 관습법 → 성문법 → 시민법 → 만민법 → 유럽 법률의 뿌리</p>
+    </div>
+    <div class="card">
+      <div class="card-title">🏗️ 실용적 건축·토목</div>
+      <div class="row2">
+        <div class="mini-card"><h4>🛣️ 도로망</h4><p>총 8만 km 연결. 군대·물자 이동, 문화·경제 교류 활성화.</p></div>
+        <div class="mini-card"><h4>🌊 수도교</h4><p>아치 원리로 먼 곳의 깨끗한 물을 도시에 공급. 에스파냐 세고비아 등.</p></div>
+        <div class="mini-card"><h4>🏟️ 콜로세움</h4><p>80개 출입구, 5만 5000명 수용. 검투사 시합·맹수 격투.</p></div>
+        <div class="mini-card"><h4>🛁 공중 목욕탕</h4><p>체육·유흥도 함께 즐기는 복지 시설. 판테온 등 공공 건물도 발전.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 크리스트교 -->
+  <div class="info-panel" id="panel-christian">
+    <div class="card">
+      <div class="card-title" style="color:var(--purple2)">✝️ 크리스트교 성립과 공인 과정</div>
+      <p style="margin-bottom:12px">1세기 초 팔레스타인 지방에서 등장한 예수의 가르침이 세계 종교로 성장하는 과정</p>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-date">1세기 초</div><div class="tl-content"><strong>🕊️ 예수의 등장과 가르침</strong><p>로마 지배를 받던 팔레스타인에서 예수 등장. 유대교 율법 재해석. "신의 은총에는 인종·성별·신분에 따른 차별이 없다."</p></div></div>
+        <div class="tl-item"><div class="tl-date">1세기~</div><div class="tl-content"><strong>📖 크리스트교 성립 및 확산</strong><p>제자들 중심으로 각지에 전파. 세계 시민주의 유행·만민법 적용이 전파에 유리한 배경 제공.</p></div></div>
+        <div class="tl-item"><div class="tl-date">초기~3세기</div><div class="tl-content"><strong>⚔️ 로마와의 갈등 — 박해</strong><p>다신교 사회와 갈등. 황제 숭배 거부로 박해. 그럼에도 여성과 노예를 비롯하여 꾸준히 늘어남.</p></div></div>
+        <div class="tl-item"><div class="tl-date">313년</div><div class="tl-content"><strong>📜 밀라노 칙령 — 콘스탄티누스</strong><p>크리스트교 공인. 황제 정통성 인정받으려는 정치적 의도도 담김.</p></div></div>
+        <div class="tl-item"><div class="tl-date">4세기 말</div><div class="tl-content"><strong>👑 국교화 — 테오도시우스 1세</strong><p>크리스트교를 국교로 삼음. 이후 유럽 사회와 문화의 토대가 됨.</p></div></div>
+      </div>
+    </div>
+
+    <!-- ★ 신규: 크리스트교가 빠르게 퍼진 이유 -->
+    <div class="card" style="border-color:rgba(108,79,163,.4)">
+      <div class="card-title" style="color:var(--purple2)">🚀 크리스트교가 빠르게 퍼진 이유</div>
+      <div class="spread-list">
+        <div class="spread-item">
+          <strong>① 평등한 메시지</strong>
+          <p>예수의 가르침은 인종·성별·신분에 관계없이 모든 사람이 신 앞에 평등하다고 선언. 당시 차별받던 여성·노예·빈민 계층에게 강한 호소력을 가짐.</p>
+        </div>
+        <div class="spread-item">
+          <strong>② 로마의 도로망과 만민법</strong>
+          <p>로마가 건설한 8만 km 도로망은 전도자들의 이동을 용이하게 함. 만민법 적용으로 다양한 민족이 공존하던 제국 분위기도 새로운 종교 확산에 유리하게 작용.</p>
+        </div>
+        <div class="spread-item">
+          <strong>③ 사랑과 용서, 내세 신앙</strong>
+          <p>현세에서 고통받아도 내세에서 구원받는다는 믿음은 가난하고 소외된 사람들에게 위안이 됨. 사랑·용서의 윤리는 공동체 결속을 강화.</p>
+        </div>
+        <div class="spread-item">
+          <strong>④ 박해에도 꺾이지 않는 결속</strong>
+          <p>국가의 박해는 오히려 공동체 결속을 강화하고 순교자를 통한 신앙의 증거로 작용. 극한 상황에서도 지속된 신앙은 주변인에게 깊은 인상을 줌.</p>
+        </div>
+        <div class="spread-item">
+          <strong>⑤ 콘스탄티누스의 공인 (313년)</strong>
+          <p>밀라노 칙령으로 크리스트교가 공인되면서 황제의 후원 아래 조직적으로 확산. 이후 테오도시우스 1세가 국교로 삼으면서 유럽 전역으로 뻗어나감.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌍 로마가 남긴 유산 — 유럽의 뿌리</div>
+      <p>로마가 남긴 <strong>로마법·라틴어·크리스트교</strong>는 훗날 서양 문화의 가장 거대한 뿌리가 되었다.</p>
+      <div class="row2" style="margin-top:12px">
+        <div class="mini-card"><h4>⚖️ 로마법</h4><p>관습법 → 12표법 → 시민법 → 만민법 → 유스티니아누스 법전. 오늘날 유럽 법률의 근간.</p></div>
+        <div class="mini-card"><h4>✝️ 크리스트교</h4><p>예수의 평등·사랑 → 소외 계층 중심 확산 → 박해 → 밀라노 칙령(313) 공인 → 4세기 말 국교</p></div>
+      </div>
+      <div class="quote-block" style="margin-top:16px">"조국을 위해 싸우다 죽어 가는 로마 시민에게 남은 것은 햇볕과 공기밖에 없습니다." <br>— 티베리우스 그라쿠스</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 방탈출 ===================== -->
+<section id="escape">
+
+  <!-- 시작 화면 -->
+  <div id="escape-start" class="escape-start">
+    <div style="font-size:3.5rem;margin-bottom:12px">🦅</div>
+    <h2>로마 제국 방탈출</h2>
+    <p style="color:var(--text2);margin-bottom:4px">5방 × 3문제 = 15문항</p>
+    <div class="card" style="max-width:440px;margin:16px auto;text-align:left;background:rgba(192,57,43,.1);border-color:rgba(192,57,43,.3)">
+      <p style="color:var(--text);text-align:center">공화정 탄생 → 크리스트교 공인까지<br>로마 역사 속으로 뛰어들어라!</p>
+    </div>
+    <div class="input-group">
+      <label>학번 + 이름</label>
+      <input type="text" id="player-name" placeholder="예: 2024 홍길동" maxlength="30"/>
+    </div>
+    <button class="btn btn-red" onclick="startEscape()">🚀 도전 시작!</button>
+  </div>
+
+  <!-- 게임 화면 -->
+  <div id="escape-game" style="display:none">
+    <div class="quiz-header">
+      <div class="quiz-progress" id="q-dots"></div>
+      <div style="display:flex;gap:8px">
+        <div class="timer-badge">⏱️ <span id="timer-display">00:00</span></div>
+        <div class="score-badge">점수 <strong id="score-display">0</strong></div>
+      </div>
+    </div>
+
+    <!-- 5개 방 -->
+    <div class="room-card active" id="room-0">
+      <div class="card-title room-title">🏛️ 방 1 — 공화정의 탄생</div>
+      <p class="room-subtitle">기원전 6세기 말 ~ 공화정 수립과 정치 체제</p>
+      <div id="questions-0"></div>
+      <button class="btn btn-gold next-btn" onclick="nextRoom(0)" id="next-0" style="display:none">다음 방으로 →</button>
+    </div>
+    <div class="room-card" id="room-1">
+      <div class="card-title room-title">⚔️ 방 2 — 공화정의 위기</div>
+      <p class="room-subtitle">포에니 전쟁 ~ 그라쿠스 형제 ~ 카이사르</p>
+      <div id="questions-1"></div>
+      <button class="btn btn-gold next-btn" onclick="nextRoom(1)" id="next-1" style="display:none">다음 방으로 →</button>
+    </div>
+    <div class="room-card" id="room-2">
+      <div class="card-title room-title">👑 방 3 — 제정의 시작</div>
+      <p class="room-subtitle">옥타비아누스 ~ 팍스 로마나 ~ 제국의 분열</p>
+      <div id="questions-2"></div>
+      <button class="btn btn-gold next-btn" onclick="nextRoom(2)" id="next-2" style="display:none">다음 방으로 →</button>
+    </div>
+    <div class="room-card" id="room-3">
+      <div class="card-title room-title">⚖️ 방 4 — 로마의 실용 문화</div>
+      <p class="room-subtitle">도로·수도교·콜로세움·법 · 실용적 로마 문명</p>
+      <div id="questions-3"></div>
+      <button class="btn btn-gold next-btn" onclick="nextRoom(3)" id="next-3" style="display:none">다음 방으로 →</button>
+    </div>
+    <div class="room-card" id="room-4">
+      <div class="card-title room-title">✝️ 방 5 — 크리스트교의 공인</div>
+      <p class="room-subtitle">예수 ~ 박해 ~ 공인 ~ 국교화 ~ 유럽의 뿌리</p>
+      <div id="questions-4"></div>
+      <button class="btn btn-gold next-btn" onclick="finishEscape()" id="next-4" style="display:none">🏆 탈출 완료!</button>
+    </div>
+
+    <!-- 성공 화면 -->
+    <div class="success-card" id="success-card">
+      <div class="trophy">🏆</div>
+      <h2 style="color:var(--gold2)">ROMA VICTOR!</h2>
+      <p style="margin-bottom:12px">탈출 성공! 로마 역사의 정복자</p>
+      <div class="final-score" id="final-score">0</div>
+      <p style="color:var(--text2);margin-bottom:20px">/ 150점</p>
+      <button class="btn btn-gold" onclick="showTab('activity')">학생 활동으로 이동 →</button>
+      <button class="btn btn-outline" style="margin-left:8px" onclick="resetEscape()">다시 도전</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 학생 활동 ===================== -->
+<section id="activity">
+  <h2>✍️ 생각을 글로, 함께 탐구하기</h2>
+  <div class="writing-tabs">
+    <button class="writing-tab active" onclick="showWriting('personal')">✍️ 활동1 · 개인 글쓰기 (5분)</button>
+    <button class="writing-tab" onclick="showWriting('group')">👥 활동2 · 모둠 협동 탐구 (8분)</button>
+  </div>
+
+  <!-- 개인 글쓰기 -->
+  <div class="writing-section active" id="ws-personal">
+    <div class="card">
+      <div class="section-badge">⏱️ 5분 | 과정·기능 · 주장과 근거 구성 | 가치·태도 · 다양한 관점</div>
+      <div class="timer-row" style="margin-top:10px">
+        <div class="timer-display" id="personal-timer">05:00</div>
+        <button class="btn btn-gold" style="padding:6px 16px;font-size:.85rem" onclick="startPersonalTimer()">시작</button>
+        <button class="btn btn-outline" style="padding:6px 16px;font-size:.85rem" onclick="resetPersonalTimer()">초기화</button>
+      </div>
+
+      <div class="highlight-box" style="margin-bottom:14px">
+        <strong style="color:var(--gold)">💬 CONCEPTUAL · 개념적 질문</strong>
+        <p style="margin-top:6px">로마의 법이 시민법에서 만민법으로 확대된 이유는?<br>→ 로마 제국의 성격(영토 확장·다양한 민족 통치)과 연결해 설명하세요.</p>
+      </div>
+
+      <div id="personal-name-block" style="margin-bottom:10px">
+        <label style="font-size:.82rem;color:var(--text2);display:block;margin-bottom:4px">학번 + 이름</label>
+        <input type="text" id="personal-student-name" placeholder="예: 2024 홍길동" style="width:100%;max-width:300px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-family:inherit;outline:none"/>
+      </div>
+
+      <textarea id="personal-text" placeholder="여기에 생각을 자유롭게 써보세요 (최소 100자 이상 권장)" oninput="updateCharCount()"></textarea>
+      <div class="char-count" id="char-count">0자 최소 100자 이상 권장</div>
+      <button class="btn btn-gold" style="margin-top:12px" onclick="submitPersonal()">📤 글쓰기 제출하기</button>
+      <div id="personal-submit-ok" style="display:none;color:var(--green);margin-top:8px;font-size:.85rem">✅ 제출 완료! 선생님께 전달되었습니다.</div>
+    </div>
+  </div>
+
+  <!-- 모둠 탐구 -->
+  <div class="writing-section" id="ws-group">
+    <div class="group-section">
+      <div class="section-badge">⏱️ 8분 | 👥 4인 모둠 | 과정·기능 · 사료 해석·역사적 인과</div>
+      <div class="timer-row" style="margin-top:10px">
+        <div class="timer-display" id="group-timer">08:00</div>
+        <button class="btn btn-gold" style="padding:6px 16px;font-size:.85rem" onclick="startGroupTimer()">시작</button>
+        <button class="btn btn-outline" style="padding:6px 16px;font-size:.85rem" onclick="resetGroupTimer()">초기화</button>
+      </div>
+      <div class="highlight-box" style="margin-bottom:16px">
+        <strong style="color:var(--gold)">🎯 모둠 탐구 주제</strong>
+        <p style="margin-top:4px">로마 공화정의 위기 원인 분석 — 포에니 전쟁 → 라티폰디움 → 자영농 몰락 → 그라쿠스 형제 개혁 실패의 인과 관계를 밝혀라!</p>
+      </div>
+      <div class="cause-grid">
+        <div class="cause-card"><h4>⚔️ 원인 ① 포에니 전쟁의 영향</h4><textarea placeholder="모둠이 함께 작성하세요..."></textarea></div>
+        <div class="cause-card"><h4>🌾 원인 ② 자영농 몰락 과정</h4><textarea placeholder="모둠이 함께 작성하세요..."></textarea></div>
+        <div class="cause-card"><h4>⚖️ 원인 ③ 그라쿠스 형제 개혁</h4><textarea placeholder="모둠이 함께 작성하세요..."></textarea></div>
+        <div class="cause-card"><h4>📌 오늘날의 연결</h4><textarea placeholder="모둠이 함께 작성하세요..."></textarea></div>
+      </div>
+      <div class="cause-card" style="margin-top:12px">
+        <h4>🔍 모둠 종합 결론 — 로마 공화정 위기의 핵심 원인은?</h4>
+        <textarea placeholder="모둠원이 합의한 최종 결론을 작성하세요..."></textarea>
+      </div>
+      <div style="margin-top:10px">
+        <label style="font-size:.82rem;color:var(--text2);display:block;margin-bottom:4px">모둠 대표 학번 + 이름</label>
+        <input type="text" id="group-student-name" placeholder="예: 2024 홍길동" style="width:100%;max-width:300px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-family:inherit;outline:none"/>
+      </div>
+      <button class="btn btn-gold" style="margin-top:12px" onclick="submitGroup()">📤 모둠 결과 제출하기</button>
+      <div id="group-submit-ok" style="display:none;color:var(--green);margin-top:8px;font-size:.85rem">✅ 모둠 제출 완료! 선생님 현황판에 반영되었습니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 현황판 ===================== -->
+<section id="dashboard">
+  <h2>📋 학생 활동 현황판</h2>
+  <p style="margin-bottom:20px">실시간으로 학생들의 방탈출 완주·글쓰기 제출·모둠 제출 현황을 확인하세요</p>
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="dash-escape">0</div><div class="stat-label">🔐 방탈출 완주</div></div>
+    <div class="stat-card"><div class="stat-num" id="dash-personal">0</div><div class="stat-label">✍️ 글쓰기 제출</div></div>
+    <div class="stat-card"><div class="stat-num" id="dash-group">0</div><div class="stat-label">👥 모둠 제출</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">📥 제출 목록 (최신순)</div>
+    <button class="btn btn-outline" style="margin-bottom:12px;padding:6px 14px;font-size:.82rem" onclick="refreshDashboard()">🔄 새로고침</button>
+    <div class="submissions-list" id="submissions-list">
+      <p style="color:var(--text2);font-size:.85rem">아직 제출된 내용이 없습니다. 학생들이 활동을 완료하면 여기에 표시됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+// ── 탭 전환 ──
+function showTab(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const map={overview:0,infographic:1,escape:2,activity:3,dashboard:4};
+  document.querySelectorAll('.tab-btn')[map[id]]?.classList.add('active');
+}
+
+// ── 인포그래픽 탭 ──
+function showInfo(id){
+  document.querySelectorAll('.info-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.info-panel').forEach(p=>p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('panel-'+id).classList.add('active');
+}
+
+// ── 글쓰기 탭 ──
+function showWriting(id){
+  document.querySelectorAll('.writing-tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.writing-section').forEach(s=>s.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('ws-'+id).classList.add('active');
+}
+
+// ── 타이머 ──
+let pTimer=null, pSec=300;
+let gTimer=null, gSec=480;
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function startPersonalTimer(){
+  if(pTimer)return;
+  pTimer=setInterval(()=>{if(pSec<=0){clearInterval(pTimer);return}pSec--;document.getElementById('personal-timer').textContent=fmt(pSec);},1000);
+}
+function resetPersonalTimer(){clearInterval(pTimer);pTimer=null;pSec=300;document.getElementById('personal-timer').textContent='05:00';}
+function startGroupTimer(){
+  if(gTimer)return;
+  gTimer=setInterval(()=>{if(gSec<=0){clearInterval(gTimer);return}gSec--;document.getElementById('group-timer').textContent=fmt(gSec);},1000);
+}
+function resetGroupTimer(){clearInterval(gTimer);gTimer=null;gSec=480;document.getElementById('group-timer').textContent='08:00';}
+
+// ── 글자 수 ──
+function updateCharCount(){
+  const n=document.getElementById('personal-text').value.length;
+  const el=document.getElementById('char-count');
+  el.textContent=n+'자 최소 100자 이상 권장';
+  el.className='char-count'+(n>=100?' ok':'');
+}
+
+// ── 제출 데이터 ──
+const submissions=[];
+function submitPersonal(){
+  const name=document.getElementById('personal-student-name').value.trim();
+  const text=document.getElementById('personal-text').value.trim();
+  if(!name){alert('학번과 이름을 입력하세요.');return;}
+  if(!text){alert('글쓰기 내용을 입력하세요.');return;}
+  submissions.push({type:'personal',name,text,time:new Date().toLocaleTimeString()});
+  document.getElementById('personal-submit-ok').style.display='block';
+  updateDashboard();
+}
+function submitGroup(){
+  const name=document.getElementById('group-student-name').value.trim();
+  if(!name){alert('모둠 대표 학번과 이름을 입력하세요.');return;}
+  submissions.push({type:'group',name,text:'모둠 탐구 제출 완료',time:new Date().toLocaleTimeString()});
+  document.getElementById('group-submit-ok').style.display='block';
+  updateDashboard();
+}
+function updateDashboard(){
+  const esc=submissions.filter(s=>s.type==='escape').length;
+  const per=submissions.filter(s=>s.type==='personal').length;
+  const grp=submissions.filter(s=>s.type==='group').length;
+  document.getElementById('dash-escape').textContent=esc;
+  document.getElementById('dash-personal').textContent=per;
+  document.getElementById('dash-group').textContent=grp;
+  const list=document.getElementById('submissions-list');
+  if(submissions.length===0){list.innerHTML='<p style="color:var(--text2);font-size:.85rem">아직 제출된 내용이 없습니다.</p>';return;}
+  list.innerHTML=[...submissions].reverse().map(s=>`
+    <div class="sub-item">
+      <span class="sub-name">${s.name}</span>
+      <span class="sub-meta"> · ${s.type==='escape'?'🔐 방탈출':s.type==='personal'?'✍️ 개인 글쓰기':'👥 모둠 제출'} · ${s.time}</span>
+      ${s.text?`<div class="sub-text">${s.text.slice(0,80)}${s.text.length>80?'…':''}</div>`:''}
+    </div>`).join('');
+}
+function refreshDashboard(){updateDashboard();}
+
+// ── 방탈출 ──
+const QUESTIONS=[
+  // 방 1
+  [{q:'로마 공화정에서 평민의 권리를 보호하고 원로원 결정에 거부권을 행사할 수 있었던 관직은?',opts:['원로원','집정관','호민관','독재관'],ans:2,exp:'호민관(Tribune)은 평민 출신으로 선출되며, 원로원과 집정관의 결정에 거부권(veto)을 행사할 수 있었습니다.'},
+   {q:'기원전 6세기 말 로마가 왕정을 폐지하고 수립한 정치 체제는?',opts:['제정','공화정','민주정','신정'],ans:1,exp:'기원전 509년경 왕을 추방한 뒤 공화정을 수립하였습니다. 두 명의 집정관이 1년씩 교대로 통치하였습니다.'},
+   {q:'폴리비오스가 로마 공화정에 대해 언급한 "상호 견제를 통한 균형"에서 민주정적 요소를 담당한 기관은?',opts:['원로원','집정관','독재관','호민관'],ans:3,exp:'폴리비오스는 귀족정(원로원)·군주정(집정관)·민주정(호민관·평민회)의 혼합이 로마 공화정의 안정 비결이라고 분석했습니다.'}],
+  // 방 2
+  [{q:'포에니 전쟁 이후 귀족들이 대규모로 운영한 노예 노동 기반 대농장의 이름은?',opts:['콜로나투스','라티폼디움','빌라','포룸'],ans:1,exp:'라티폰디움(Latifundium)은 귀족이 포에니 전쟁 후 확대한 대농장으로, 자영농을 몰락시킨 주요 원인이었습니다.'},
+   {q:'그라쿠스 형제가 추진한 개혁의 핵심 목적은?',opts:['귀족의 권한 강화','자영농 재건과 토지 재분배','카이사르의 암살 방지','군대 규모 축소'],ans:1,exp:'티베리우스·가이우스 그라쿠스 형제는 귀족이 불법 점유한 공유지를 회수해 몰락한 자영농에게 재분배하려 했으나 귀족의 반발로 실패했습니다.'},
+   {q:'기원전 44년 3월 15일 원로원 의원들에게 암살당한 인물은?',opts:['아우구스투스','폼페이우스','카이사르','키케로'],ans:2,exp:'카이사르는 기원전 44년 3월 15일(3월의 이데스) 폼페이우스 극장 회랑에서 브루투스·카시우스 등에게 암살되었습니다.'}],
+  // 방 3
+  [{q:'원로원으로부터 "아우구스투스(존엄한 자)"라는 칭호를 받으며 로마 제정을 연 인물은?',opts:['티베리우스','카이사르','디오클레티아누스','옥타비아누스'],ans:3,exp:'옥타비아누스는 기원전 27년 원로원에서 아우구스투스 칭호를 받고 사실상 첫 황제가 되어 제정을 열었습니다.'},
+   {q:'1~2세기 로마의 전성기로, 약 200년간의 평화와 번영을 뜻하는 용어는?',opts:['팍스 시니카','팍스 로마나','팍스 브리타니카','팍스 아메리카나'],ans:1,exp:'팍스 로마나(Pax Romana, 로마의 평화)는 아우구스투스부터 마르쿠스 아우렐리우스까지 약 200년의 안정된 시기입니다.'},
+   {q:'4세기 말 크리스트교를 로마 제국의 국교로 선포한 황제는?',opts:['콘스탄티누스','디오클레티아누스','테오도시우스 1세','유스티니아누스'],ans:2,exp:'테오도시우스 1세는 392년 크리스트교를 국교로 선언하고 다른 종교의 예배를 금지했습니다.'}],
+  // 방 4
+  [{q:'다음 로마법 발전 단계를 올바른 순서로 나열한 것은? (관습법 / 12표법 / 시민법 / 만민법 / 유스티니아누스 법전)',opts:['관습법→만민법→12표법→시민법→유스티니아누스','관습법→12표법→시민법→만민법→유스티니아누스','12표법→관습법→만민법→시민법→유스티니아누스','관습법→시민법→12표법→만민법→유스티니아누스'],ans:1,exp:'관습법(구전) → 12표법(성문화) → 시민법(로마 시민에게만 적용) → 만민법(모든 민족 적용) → 유스티니아누스 법전(집대성)의 순서입니다.'},
+   {q:'총 8만 km에 달하는 도로망을 건설한 주된 목적은?',opts:['관광 활성화','군대·물자 이동과 문화·경제 교류','종교 순례','농업 생산 증대'],ans:1,exp:'로마 도로망은 군대의 신속한 이동과 물자 보급, 그리고 제국 전역의 경제·문화 교류를 위해 건설되었습니다. "모든 길은 로마로 통한다."'},
+   {q:'로마의 수도교(aqueduct)가 아치 원리를 활용한 주된 이유는?',opts:['미적 아름다움을 위해','넓은 경간을 지지하고 물을 일정한 경사로 흘려보내기 위해','군사적 방어를 위해','빠른 시공을 위해'],ans:1,exp:'아치 구조는 하중을 분산시켜 넓은 경간도 지탱할 수 있습니다. 수도교는 완만한 경사를 유지해 먼 곳의 깨끗한 물을 도시에 공급했습니다.'}],
+  // 방 5
+  [{q:'313년 밀라노 칙령을 내려 크리스트교를 공인한 황제는?',opts:['테오도시우스 1세','유스티니아누스','디오클레티아누스','콘스탄티누스'],ans:3,exp:'콘스탄티누스 대제는 밀라노 칙령(313년)으로 크리스트교를 공인하여 종교의 자유를 허용했습니다. 크리스트교 신자의 지지를 얻고 황제 정통성을 강화하려는 정치적 의도도 있었습니다.'},
+   {q:'초기 크리스트교가 로마 당국의 박해에도 불구하고 계속 성장할 수 있었던 이유와 거리가 먼 것은?',opts:['신분·성별에 관계없는 평등 메시지','내세 구원에 대한 희망','황제의 적극적인 초기 지원','여성과 노예 계층의 참여'],ans:2,exp:'초기 황제들은 크리스트교를 박해했습니다. 크리스트교가 성장한 것은 평등 메시지, 내세 신앙, 박해를 통한 공동체 결속 등 자체적 매력 때문이었습니다. 황제 지원은 313년 이후입니다.'},
+   {q:'로마가 유럽 문명에 남긴 세 가지 핵심 유산을 올바르게 고른 것은?',opts:['그리스어·불교·민주정','로마법·라틴어·크리스트교','한자·유교·봉건제','산스크리트어·힌두교·카스트제'],ans:1,exp:'로마법(유럽 법률의 토대), 라틴어(유럽 언어의 뿌리), 크리스트교(서양 문화·가치관)는 로마가 유럽 문명에 남긴 가장 중요한 세 가지 유산입니다.'}]
+];
+
+let currentRoom=0, score=0, roomAnswered=[], gameStartTime=null, timerInterval=null;
+let playerName='';
+
+function startEscape(){
+  const n=document.getElementById('player-name').value.trim();
+  if(!n){alert('학번과 이름을 입력해 주세요.');return;}
+  playerName=n;
+  document.getElementById('escape-start').style.display='none';
+  document.getElementById('escape-game').style.display='block';
+  gameStartTime=Date.now();
+  timerInterval=setInterval(()=>{
+    const s=Math.floor((Date.now()-gameStartTime)/1000);
+    document.getElementById('timer-display').textContent=fmt(s);
+  },1000);
+  buildDots();
+  QUESTIONS.forEach((_,i)=>buildRoom(i));
+}
+
+function buildDots(){
+  const c=document.getElementById('q-dots');c.innerHTML='';
+  QUESTIONS.forEach((_,i)=>{
+    const d=document.createElement('div');d.className='q-dot'+(i===0?' current':'');d.textContent=i+1;d.id='dot-'+i;c.appendChild(d);
+  });
+}
+
+function buildRoom(ri){
+  const c=document.getElementById('questions-'+ri);c.innerHTML='';
+  roomAnswered[ri]=0;
+  QUESTIONS[ri].forEach((q,qi)=>{
+    const div=document.createElement('div');div.className='question-block';div.id=`q-${ri}-${qi}`;
+    div.innerHTML=`<p><strong>Q${qi+1}.</strong> ${q.q}</p><div class="options">${q.opts.map((o,oi)=>`<button class="option-btn" onclick="answer(${ri},${qi},${oi})">${o}</button>`).join('')}</div><div class="feedback" id="fb-${ri}-${qi}"></div>`;
+    c.appendChild(div);
+  });
+}
+
+function answer(ri,qi,chosen){
+  if(document.getElementById(`q-${ri}-${qi}`).dataset.done)return;
+  document.getElementById(`q-${ri}-${qi}`).dataset.done='1';
+  const q=QUESTIONS[ri][qi];
+  const btns=document.getElementById(`q-${ri}-${qi}`).querySelectorAll('.option-btn');
+  btns.forEach(b=>b.disabled=true);
+  const fb=document.getElementById(`fb-${ri}-${qi}`);
+  if(chosen===q.ans){
+    btns[chosen].classList.add('correct');
+    fb.className='feedback show ok';fb.textContent='✅ 정답! '+q.exp;
+    score+=10;document.getElementById('score-display').textContent=score;
+  } else {
+    btns[chosen].classList.add('wrong');btns[q.ans].classList.add('correct');
+    fb.className='feedback show bad';fb.textContent='❌ 오답. '+q.exp;
+  }
+  roomAnswered[ri]=(roomAnswered[ri]||0)+1;
+  if(roomAnswered[ri]===QUESTIONS[ri].length)document.getElementById('next-'+ri).style.display='inline-block';
+}
+
+function nextRoom(ri){
+  document.getElementById('room-'+ri).classList.remove('active');
+  document.getElementById('dot-'+ri).className='q-dot done';
+  currentRoom=ri+1;
+  if(currentRoom<QUESTIONS.length){
+    document.getElementById('room-'+currentRoom).classList.add('active');
+    document.getElementById('dot-'+currentRoom).className='q-dot current';
+  }
+}
+
+function finishEscape(){
+  clearInterval(timerInterval);
+  document.getElementById('room-4').style.display='none';
+  document.getElementById('dot-4').className='q-dot done';
+  document.getElementById('final-score').textContent=score;
+  document.getElementById('success-card').classList.add('show');
+  submissions.push({type:'escape',name:playerName,text:`점수 ${score}/150`,time:new Date().toLocaleTimeString()});
+  updateDashboard();
+}
+
+function resetEscape(){
+  clearInterval(timerInterval);
+  currentRoom=0;score=0;roomAnswered=[];
+  document.getElementById('escape-game').style.display='none';
+  document.getElementById('escape-start').style.display='block';
+  document.getElementById('player-name').value='';
+  document.getElementById('score-display').textContent='0';
+  document.getElementById('timer-display').textContent='00:00';
+  document.getElementById('success-card').classList.remove('show');
+  document.getElementById('room-4').style.display='';
+}
+</script>
+</body>
+</html>
